@@ -17,6 +17,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--card);outline-offse
 .pg{background:#f2c794;color:#221c14;border-color:#f2c794}details{margin-top:16px;border:1px solid #f2c794;padding:12px}summary{cursor:pointer;color:#f2c794}
 details p{color:#f2c794;font-style:italic}hr{border:0;border-top:1px solid #221c14;margin:12px 0}
 .rep{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.obj img,.sl img{display:block;width:100%;height:auto}
+.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}
+.sl a{flex:0 0 100%;scroll-snap-align:center}
+.fr{display:flex;gap:12px;align-items:center}.fr button{text-align:center}.fr span{white-space:nowrap;margin-top:12px}
 </style></head><body><main id="m"></main>
 <script>
 const R={
@@ -30,6 +34,7 @@ const R={
 'h6c':['Busta del notaio','Carta pesante, sigillo di ceralacca già rotto.',[['Estrai il foglio','«Il sottoscritto Vincenzo Bellombra lascia l’intero patrimonio a Silvia Valenti.»']]]
 };
 const P={"a4x": ["Alberto De Santis", "L’amministratore delle finanze", "Uomo molto ricco e influente, ha collaborato con Vincenzo in molte operazioni economiche e investimenti. Oltre alla cena di Capodanno, doveva discutere con Vincenzo dei suoi movimenti di denaro, portando perciò con sé i documenti relativi alle transazioni.", "Vuole scoprire che fine farà l’eredità della famiglia, dato che il suo capofamiglia è ormai vecchio: ciò avrà un impatto sulle borse e su investimenti molto fruttuosi per la sua carriera."], "d7n": ["Dottoressa Monica Valpensi", "Il medico di famiglia", "È un medico affermato che conosce da molti anni la famiglia Bellombra e segue le condizioni fisiche di tutta la famiglia. Data la sua premura, vuole controllare la salute dell’ormai anziano Vincenzo e perciò ha portato la cartella clinica della famiglia per registrare i suoi parametri vitali.", ""], "r2q": ["Riccardo Moretti", "Il tecnico tuttofare", "È il tuttofare del casato e lavora un po’ a tutto lì dentro. Questo è anche il motivo per cui è diventato un caro amico di famiglia. Dato che Vincenzo gli ha chiesto di sistemare un impianto elettrico, si è fatto dare le planimetrie della casa, interni ed esterni, in modo da riparare il danno.", "È una persona molto curiosa e perciò vuole capire quale sia lo scopo della presenza di uno degli altri ospiti."], "g8b": ["Gabriele Bellombra", "Il cugino di Augusto", "Sono parenti stretti della famiglia e sono stati invitati, come ogni volta, alle feste di famiglia. Sono entrambi straniti che sia presente anche Augusto, dato l’odio verso suo padre.", "Vogliono capire a chi è destinata l’eredità e manipolare il documento in modo da far ricadere delle percentuali a nome di Gabriele Bellombra, senza che nessuno lo scopra."], "c3w": ["Caterina Bellombra", "La moglie del cugino di Augusto", "Sono parenti stretti della famiglia e sono stati invitati, come ogni volta, alle feste di famiglia. Sono entrambi straniti che sia presente anche Augusto, dato l’odio verso suo padre.", "Vogliono capire a chi è destinata l’eredità e manipolare il documento in modo da far ricadere delle percentuali a nome di Gabriele Bellombra, senza che nessuno lo scopra."], "e6j": ["Elena Rinaldi", "La giornalista", "Una giornalista invitata da Vincenzo in modo da immortalare eventuali discorsi. Porta sempre con sé una penna e un taccuino per annotare gli eventi.", "Punta, come al solito, a fare uno scoop riguardante un segreto della famiglia."], "f1m": ["Federica Quovado", "La sensitiva", "Moglie di Massimo Piroletti, è una ricca signora che possedeva una ditta chiamata Piroletti, Mobili di lusso, dichiarata fallita ormai da più di 10 anni e successivamente acquistata da Vincenzo. Possiede ancora il documento contrattuale. Ora vive di rendita e si dedica alle arti da sensitiva.", "Vuole indagare e scoprire l’animale guida del casato."], "n5t": ["Cesare Montanari", "Il notaio", "Notaio che segue le pratiche e i documenti della famiglia. Sa che questa sera Vincenzo voleva cambiare il documento testamentario. Ha perciò portato un documento vuoto da riempire.", "Dato che lui e il maggiordomo hanno fatto un patto di riservatezza al telefono, non deve farsi beccare dal maggiordomo a rivelare che sa già del cambio di testamento."], "t9h": ["Teresa Malaspina", "L’antiquaria", "Commerciante di antiquariato, ha fatto molti acquisti di mobilio dalla famiglia ed è diventata un’amica di affari.", "Sa che nella casa è presente il famosissimo mobile chiamato “Cassettone con Specchio barocco Bellombra” e deve assolutamente ritrovarlo."], "v4k": ["Roberta Vannucci", "La produttrice vinicola", "Proprietaria dei campi nelle colline vicine ed esperta di vini, ha suggerito i vini cerimoniali al conte e questa sera è stata convocata per un ulteriore consiglio da sommelier. Essendo esperta di vini, ha con sé una lista dei vini preferiti del conte.", "Scoprire il vino preferito del maggiordomo."], "l7s": ["Francesca Lamberti", "L’ex attrice", "Era una cara amica di famiglia, in passato attrice molto famosa, ma dopo alcune vicende di droga ha lasciato tutto e si è dedicata a servire la famiglia che l’ha protetta come una di loro.", "La sua simpatia per Vincenzo e la famiglia è giustificata dal fatto che in passato ha fatto un favore al Conte, rubando alcuni gioielli. Dato che pecca di avarizia, vuole riprendersi quei gioielli, che si trovano nella casa. «SEI L’UNICA AUTORIZZATA A RUBARE GIOIELLI»."]};
+R['q7c']=['Curriculum Inservienti','',[]];
 let mem=[];
 try{mem=JSON.parse(localStorage.getItem('rep'))||[]}catch(e){}
 const m=document.getElementById('m');
@@ -38,6 +43,7 @@ function show(){
  m.textContent='';scrollTo(0,0);
  const id=location.hash.slice(1),r=R[id],p=P[id];
  if((r||p)&&!mem.includes(id)){mem.push(id);try{localStorage.setItem('rep',JSON.stringify(mem))}catch(e){}}
+ if(id==='q7c'){cv();return}
  if(p){
   el('h1','PERSONAGGIO');const c=el('div','','obj pg');
   [['h2',p[0]],['b',p[1]],['hr',''],['p',p[2]]].forEach(([t,x])=>{const n=document.createElement(t);n.textContent=x;c.append(n)});
@@ -65,6 +71,26 @@ function show(){
   });
   if(mem.some(k=>R[k]))el('p','Tieni premuto un reperto per cancellarlo.');
  }
+}
+function cv(){
+ const c=el('div','','obj');c.innerHTML='<img src="cv0.jpg" alt="Raccoglitore viola">';
+ el('h1','Curriculum Inservienti Villa Bellombra').style.marginTop='20px';
+ el('button','Apri').onclick=slider;
+ el('a','Torna ai Reperti','voce').href='#inventario';
+}
+function slider(){
+ m.textContent='';scrollTo(0,0);
+ el('h1','Curriculum Inservienti');
+ const sl=el('div','','sl');
+ sl.innerHTML=[1,2,3,4,5].map(i=>'<a href="cv'+i+'.jpg" target="_blank"><img src="cv'+i+'.jpg" alt="Curriculum '+i+'"></a>').join('');
+ const f=el('div','','fr');
+ f.innerHTML='<button>‹ Prima</button><span>1 di 5</span><button>Dopo ›</button>';
+ const [a,n,b]=f.children,passo=()=>sl.clientWidth+12;
+ a.onclick=()=>sl.scrollBy({left:-passo(),behavior:'smooth'});
+ b.onclick=()=>sl.scrollBy({left:passo(),behavior:'smooth'});
+ sl.onscroll=()=>n.textContent=(Math.round(sl.scrollLeft/passo())+1)+' di 5';
+ el('p','Tocca un foglio per ingrandirlo.');
+ el('a','Torna ai Reperti','voce').href='#inventario';
 }
 addEventListener('hashchange',show);show();
 </script></body></html>
