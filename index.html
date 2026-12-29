@@ -16,6 +16,7 @@ button,a.voce{display:block;width:100%;margin-top:12px;padding:13px;background:n
 button:focus-visible,a:focus-visible{outline:2px solid var(--card);outline-offset:2px}
 .pg{background:#f2c794;color:#221c14;border-color:#f2c794}details{margin-top:16px;border:1px solid #f2c794;padding:12px}summary{cursor:pointer;color:#f2c794}
 details p{color:#f2c794;font-style:italic}hr{border:0;border-top:1px solid #221c14;margin:12px 0}
+.rep{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 </style></head><body><main id="m"></main>
 <script>
 const R={
@@ -51,7 +52,18 @@ function show(){
   el('h1','I tuoi Reperti:');
   if(!mem.length)el('p','Non hai ancora raccolto nulla. Cerca i sigilli in giro per la villa e inquadrali con la fotocamera.');
   mem.filter(k=>P[k]).forEach(k=>{el('a','PERSONAGGIO: '+P[k][0],'voce pg').href='#'+k});
-  mem.filter(k=>R[k]).forEach(k=>{el('a',R[k][0],'voce').href='#'+k});
+  mem.filter(k=>R[k]).forEach(k=>{
+   const a=el('a',R[k][0],'voce rep');a.href='#'+k;a.draggable=false;
+   let t,tenuto=false;
+   const stop=()=>clearTimeout(t);
+   a.onpointerdown=()=>{tenuto=false;stop();t=setTimeout(()=>{tenuto=true;
+     if(confirm('Vuoi cancellare «'+R[k][0]+'» dai tuoi reperti?')){mem=mem.filter(x=>x!==k);try{localStorage.setItem('rep',JSON.stringify(mem))}catch(e){}show()}
+   },600)};
+   a.onpointerup=a.onpointerleave=a.onpointercancel=stop;
+   a.onclick=e=>{if(tenuto)e.preventDefault()};
+   a.oncontextmenu=e=>e.preventDefault();
+  });
+  if(mem.some(k=>R[k]))el('p','Tieni premuto un reperto per cancellarlo.');
  }
 }
 addEventListener('hashchange',show);show();
