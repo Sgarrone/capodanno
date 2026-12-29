@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Villa Bellombra, reperti</title>
+<meta name="claude:search" content="Gioco per una cena con delitto: si inquadra un codice QR in casa, si esamina un reperto e lo si aggiunge al proprio inventario. Stile scuro, da videogioco investigativo.">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101a17;--card:#d9d2bd;--ink:#221c14;--text:#dfe6dc;--line:#4d6358;--wax:#8e2f2a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:19px/1.55 'IM Fell English',Georgia,serif}
+main{max-width:30rem;margin:auto;padding:24px 18px}
+h1{font-weight:400;font-size:2rem;margin:0 0 16px;line-height:1.15}
+.obj{background:var(--card);color:var(--ink);padding:24px 20px;box-shadow:0 18px 40px #000a;transform:rotate(-.6deg)}
+.found{border-left:3px solid var(--wax);padding:4px 0 4px 14px;margin:16px 0}
+button,a.voce{display:block;width:100%;margin-top:12px;padding:13px;background:none;border:1px solid var(--line);color:var(--text);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--card);outline-offset:2px}
+</style></head><body><main id="m"></main>
+<script>
+const R={
+'k3f':['Biglietto personale','Un cartoncino color avorio indirizzato ad Augusto. «La tua presenza è indispensabile.»',[['Gira il biglietto','Sul retro, a penna: «Stasera verrà finalmente depositato il testamento. Non mancare.»']]],
+'m8q':['Schema elettrico','Un foglio pieno di fili, motori e una mascella a molla. Qualcuno ha costruito una creatura.',[['Guarda l’angolo in basso','Due iniziali a matita: A. B.'],['Leggi la nota a margine','«Papà, stavolta dovrai guardare.»']]],
+'t2v':['Programma delle attivazioni','Una lista di stanze con accanto degli orari. Non è il menù.',[['Confronta le stanze','Gli orari coincidono con i rumori sentiti stasera. Chi l’ha scritta sapeva tutto in anticipo.']]],
+'w9d':['Ritratto di Sabrina','Una donna sorridente. La cornice è pulita, come se qualcuno la spolverasse spesso.',[['Apri la cornice','Dietro la foto: «Al mio Augusto. Scegli la tua strada, io sto bene e ti sto accanto.»']]],
+'p5h':['Bottone strappato','Un piccolo bottone da polsino, trovato ai piedi della scalinata secondaria.',[['Esamina il bottone','C’è inciso lo stemma dei Bellombra. Il filo è ancora attaccato: è stato strappato con forza.'],['Osserva la scala','Il corrimano è scheggiato a metà rampa.']]],
+'z4n':['Registro dei conti','Pagine di spese della villa. Una voce si ripete, ogni mese, da anni.',[['Segui la voce','«M. V., come da accordi». La somma è troppo alta per lo stipendio di un’inserviente.'],['Sfoglia fino all’inizio','Il primo pagamento ha una nota: «Per lei e per la bambina. Silenzio.»']]],
+'b7s':['Fotografia di una bambina','Una bimba in un giardino che non è quello della villa.',[['Gira la foto','«Silvia, primo compleanno. Ha i tuoi occhi. M.»']]],
+'h6c':['Busta del notaio','Carta pesante, sigillo di ceralacca già rotto.',[['Estrai il foglio','«Il sottoscritto Vincenzo Bellombra lascia l’intero patrimonio a Silvia Valenti.»']]]
+};
+let mem=[];
+try{mem=JSON.parse(localStorage.getItem('rep'))||[]}catch(e){}
+const m=document.getElementById('m');
+function el(t,x,c){const e=document.createElement(t);e.textContent=x;if(c)e.className=c;m.append(e);return e}
+function show(){
+ m.textContent='';scrollTo(0,0);
+ const id=location.hash.slice(1),r=R[id];
+ if(r){
+  if(!mem.includes(id)){mem.push(id);try{localStorage.setItem('rep',JSON.stringify(mem))}catch(e){}}
+  el('h1',r[0]);el('div',r[1],'obj');
+  r[2].forEach(([a,t])=>{const b=el('button',a);b.onclick=()=>{const p=document.createElement('p');p.className='found';p.textContent=t;b.replaceWith(p)}});
+  const a=el('a','Apri l’inventario','voce');a.href='#inventario';
+ }else{
+  el('h1','I tuoi reperti');
+  if(!mem.length)el('p','Non hai ancora raccolto nulla. Cerca i sigilli in giro per la villa e inquadrali con la fotocamera.');
+  mem.filter(k=>R[k]).forEach(k=>{el('a',R[k][0],'voce').href='#'+k});
+ }
+}
+addEventListener('hashchange',show);show();
+</script></body></html>
